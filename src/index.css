@@ -1,0 +1,50 @@
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "tailwindcss";
+
+:root {
+  --night-950: #070D1F;
+  --night-900: #0B1530;
+  --sea-800: #112248;
+  --sea-700: #1A3163;
+  --lamp-400: #F5C451;
+  --beam-200: #FFE9A8;
+  --ship-100: #FFF1C9;
+  --rock-900: #171C30;
+  --fog-300: #A9B4D0;
+  --danger-400: #FF6B5B;
+  --ink-100: #EEF1FA;
+  --ink-400: #9AA6C4;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--night-950);
+  color: var(--ink-100);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--lamp-400);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

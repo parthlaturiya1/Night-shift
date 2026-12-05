@@ -1,0 +1,6 @@
+{
+  "name": "Night Shift",
+  "description": "A sixty-second daily lighthouse guidance game where your beam steers ships past storm rocks into a shared harbor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

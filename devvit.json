@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "night-shift-harbor",
+  "post": {
+    "dir": "dist",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall",
+        "inline": false
+      }
+    }
+  },
+  "server": {
+    "entry": "server.ts"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true
+    }
+  },
+  "media": {
+    "dir": "public"
+  },
+  "dev": {
+    "subreddit": "NightShiftHarbor"
+  }
+}
