@@ -98,8 +98,17 @@ interface StoreData {
 }
 
 const SCOPE_ID = 'night-shift-harbor';
-const DATA_DIR = path.resolve(process.cwd(), '.data');
-const STORE_PATH = path.resolve(DATA_DIR, 'night-shift-store.json');
+const PRIMARY_DATA_DIR = path.resolve(process.cwd(), '.data');
+const FALLBACK_DATA_DIR = '/tmp/.night-shift-data';
+const STORE_FILENAME = 'night-shift-store.json';
+
+function resolveInitialStorePath(): string {
+  const primary = path.resolve(PRIMARY_DATA_DIR, STORE_FILENAME);
+  if (fs.existsSync(primary)) return primary;
+  const fallback = path.resolve(FALLBACK_DATA_DIR, STORE_FILENAME);
+  if (fs.existsSync(fallback)) return fallback;
+  return primary;
+}
 
 export function getUtcDateString(date = new Date()): string {
   return date.toISOString().slice(0, 10);
@@ -136,8 +145,9 @@ class NightShiftStore {
 
   private loadFromDisk(): StoreData {
     try {
-      if (fs.existsSync(STORE_PATH)) {
-        const raw = fs.readFileSync(STORE_PATH, 'utf8');
+      const storePath = resolveInitialStorePath();
+      if (fs.existsSync(storePath)) {
+        const raw = fs.readFileSync(storePath, 'utf8');
         const parsed = JSON.parse(raw) as StoreData;
         if (parsed && typeof parsed === 'object' && parsed.days && parsed.users) {
           return {
@@ -158,10 +168,19 @@ class NightShiftStore {
   }
 
   private persist(): void {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const tmpPath = `${STORE_PATH}.${process.pid}.tmp`;
-    fs.writeFileSync(tmpPath, JSON.stringify(this.data, null, 2), 'utf8');
-    fs.renameSync(tmpPath, STORE_PATH);
+    const serialized = JSON.stringify(this.data, null, 2);
+    for (const dir of [PRIMARY_DATA_DIR, FALLBACK_DATA_DIR]) {
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        const targetPath = path.resolve(dir, STORE_FILENAME);
+        const tmpPath = `${targetPath}.${process.pid}.tmp`;
+        fs.writeFileSync(tmpPath, serialized, 'utf8');
+        fs.renameSync(tmpPath, targetPath);
+        return;
+      } catch {
+        // Try next writable directory or stay in-memory
+      }
+    }
   }
 
   public getOrCreateUser(userId: string, preferredHandle?: string): StoredUser {

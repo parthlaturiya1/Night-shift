@@ -12,7 +12,22 @@
     }
   },
   "server": {
-    "entry": "server.ts"
+    "dir": "dist-server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create Night Shift Post",
+        "description": "Launch a playable Night Shift lighthouse post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on-app-install"
   },
   "permissions": {
     "redis": true,
